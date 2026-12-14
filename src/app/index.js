@@ -1,30 +1,29 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
+import { WARNA } from "@/constants/warna";
 
 export default function Beranda() {
-  return (
-    <View style={styles.layar}>
-      <Text style={styles.judul}>Project tugas siap! 👋</Text>
-      <Text style={styles.keterangan}>
-        Ganti tulisan ini sesuai aplikasi Anda: Racik, Relasi, atau Warta.
-      </Text>
-    </View>
-  );
+    return (
+        <View style={styles.layar}>
+            <Text style={styles.sapaan}>Halo, selamat memasak 👨‍🍳</Text>
+            <Text style={styles.judul}>Temukan resep favoritmu</Text>
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
-  layar: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  judul: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  keterangan: {
-    fontSize: 16,
-    textAlign: 'center',
-  },
+    layar: {
+        flex: 1,
+        padding: 16,
+    },
+    sapaan: {
+        fontSize: 14,
+        color: WARNA.teksRedup,
+    },
+    judul: {
+        fontSize: 22,
+        fontWeight: "bold",
+        color: WARNA.teks,
+        marginTop: 4,
+        marginBottom: 16,
+    },
 });
