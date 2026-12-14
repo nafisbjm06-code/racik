@@ -4,6 +4,7 @@ import { WARNA } from "@/constants/warna";
 
 export default function KartuResep({ resep }) {
     const totalWaktu = resep.prepTimeMinutes + resep.cookTimeMinutes;
+    const mudah = resep.difficulty === "Easy";
 
     return (
         <View style={styles.kartu}>
@@ -20,8 +21,18 @@ export default function KartuResep({ resep }) {
                     <Text style={styles.asal} numberOfLines={1}>
                         {resep.cuisine}
                     </Text>
-                    <View style={styles.labelKesulitan}>
-                        <Text style={styles.teksKesulitan}>
+                    <View
+                        style={[
+                            styles.labelKesulitan,
+                            mudah ? styles.labelMudah : styles.labelSedang,
+                        ]}
+                    >
+                        <Text
+                            style={[
+                                styles.teksKesulitan,
+                                mudah ? styles.teksMudah : styles.teksSedang,
+                            ]}
+                        >
                             {resep.difficulty}
                         </Text>
                     </View>
@@ -88,15 +99,25 @@ const styles = StyleSheet.create({
         textTransform: "uppercase",
     },
     labelKesulitan: {
-        backgroundColor: WARNA.utamaMuda,
         paddingHorizontal: 6,
         paddingVertical: 2,
         borderRadius: 6,
     },
+    labelMudah: {
+        backgroundColor: WARNA.mudahMuda,
+    },
+    labelSedang: {
+        backgroundColor: WARNA.sedangMuda,
+    },
     teksKesulitan: {
         fontSize: 10,
         fontWeight: "600",
-        color: WARNA.utama,
+    },
+    teksMudah: {
+        color: WARNA.mudah,
+    },
+    teksSedang: {
+        color: WARNA.sedang,
     },
     nama: {
         fontSize: 14,
